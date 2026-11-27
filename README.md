@@ -1,2 +1,2 @@
 # Frequency_Synthesizer
-Frequency is a digital synthesizer with one octave that I built from scratch. It has one octave and a screen to focus on teaching new people how to play an instrument.
+Frequency is a digital synthesizer with one octave that I built from scratch. It has one octave and a screen to focus on teaching new people how to play an instrument. I wanted to build Frequency because I have wanted to learn an instrument for a long time, and I also wanted to pick and fully complete a challenging project for myself. I have not designed electronics in this way before and I learned a lot in completing this project such as CAD design and PCB fabrication.
