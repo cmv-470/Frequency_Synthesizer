@@ -8,7 +8,7 @@ Frequency is a digital synthesizer with one octave that I built from scratch. It
 * Built in battery module
 
 # CAD
-I designed the CAD on onshape. It is a case to hold all of the parts and look nice on a desk. There are various elements of the project such as the logo on the top of the lid and the sine wave on the back of the case. It is in two parts that should slide together with 0 screws or mechanical fasteners.
+I designed the CAD on onshape. It is a case to hold all of the parts and look nice on a desk. There are various elements of the project such as the logo on the top of the lid and the sine wave on the back of the case. It is in two parts, the top of the case sits on top of the other part with 0 screws or mechanical fasteners.
 
 <img width="710" height="607" alt="Screenshot 2026-11-29 at 11 48 11 AM" src="https://github.com/user-attachments/assets/40ce9ea7-d588-4012-89bd-ad4b6bdc27ce" />
 <img width="732" height="645" alt="Screenshot 2026-11-29 at 11 48 31 AM" src="https://github.com/user-attachments/assets/d97807ec-7acd-4ab7-9d3e-cfdeefea32d0" />
