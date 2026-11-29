@@ -2,10 +2,10 @@
 Frequency is a digital synthesizer with one octave that I built from scratch. It has one octave and a screen to focus on teaching new people how to play an instrument. I wanted to build Frequency because I have wanted to learn an instrument for a long time, and I also wanted to pick and fully complete a challenging project for myself. I have not designed electronics in this way before and I learned a lot in completing this project such as CAD design and PCB fabrication.
 
 # Features
-*Wifi Connectivity
-*Screen to show notes and improve learning
-*Full octave of notes to play
-*Built in battery module
+* Wifi Connectivity
+* Screen to show notes and improve learning
+* Full octave of notes to play
+* Built in battery module
 
 # CAD
 I designed the CAD on onshape. It is a case to hold all of the parts and look nice on a desk. There are various elements of the project such as the logo on the top of the lid and the sine wave on the back of the case. It is in two parts that should slide together with 0 screws or mechanical fasteners.
