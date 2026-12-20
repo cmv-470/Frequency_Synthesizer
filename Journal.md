@@ -1,9 +1,9 @@
 ---
 title: "Frequency"
-github: ""
+github: "https://github.com/cmv-470/Frequency_Synthesizer"
 description: "I want to make a custom synthesizer that can play various notes and sounds. The synthesizer will use a microcontroller and have an OLED to show the key presses and help learn what notes are which. I have always wanted to be able to play a musical instrument but I did not want to purchase an actual instrument and honestly spend time learning it. I realized that I could make my own, easy to learn instrument that is fun to play. "
 created_at: "2026-10-30"
-total_time: "21h 24m"
+total_time: "24h 24m"
 ---
 
 # November 1, 2026: Started to Make the Circuit Schematic
@@ -230,3 +230,44 @@ The other parts were a little easier, I found the 1u black keycaps very quickly 
 ![](https://fabricate.hackclub-assets.com/e21fffe853daa5b944564f7c47b05a3cf1126d50e6d3b4b070d48ba6259731ce/image-png/image.png)
 
 **Total time spent: 1h 18m**
+
+# December 20, 2026: Updated the project according to reviewer's feedback
+
+After shipping my project to Hack Club it got returned. I was not able to work on Frequency for a few weeks but I was able to put the feedback into a list of things I needed to do to ship again
+1. Change the tier listed in Fabricate
+1. Add a step file of all parts including pcb, components, and case together
+1. Flip the Xiao Esp32-s3 around so the usb port is on the outside
+1. Verify the buzzer is compatible with the Xiao Esp32-s3
+1. Add a usb cutout to the case.
+1. Edit shipping preferences on PCB manufacturing.
+1. Change the mounting of the Xiao Esp32-s3 to pin headers instead of surface mount
+
+Numbers 1 and 6 are easy and I did those right away. I changed the shipping cost in JLCPCB and in the BOM. I also changed the tier in Fabricate.
+![](https://fabricate.hackclub-assets.com/df64fc7c3d48574b2a01cdbb3d0e46ab0b20b8a2427e1f03999866c11dbf6c6b/image-png/Screenshot%202026-12-19%20at%2010.20.33%E2%80%AFAM.png)
+
+Looking at the rest of the things I saw that I needed to change the mounting style of the mcu before I flipped it around. I changed the footprint and added the pin headers in the footprint and the 3D model. I realized that this would pose a challenge connecting the battery, because it would separate the pins that were connected when it was surface mounted but I can probably solder a small wire on the bottom to a pad on both sides and connect the battery. I switched the footprint and added a slot in the edge cuts to plug it in. I had to delete all of the routing to rotate the board.
+
+![](https://fabricate.hackclub-assets.com/2b521c8b36ceaadf97d97a3562d7f63d875ff47055fe4fa4b0947c9bb444b53f/image-png/Screenshot%202026-12-19%20at%2011.22.43%E2%80%AFAM.png)
+
+After some research on how to symbolize the wires connecting directly to the Xiao's battery pads I added a connector in the schematic and added the footprint in the PCB.
+
+![](https://fabricate.hackclub-assets.com/881cb29eb3e726549c23681be057a2e63bc421bd91104d25596508c7fb668d71/image-png/Screenshot%202026-12-19%20at%2012.37.02%E2%80%AFPM.png)
+
+After that, I finally finished rerouting everything, putting in all of the 3d models, orienting them, and exporting all of the updated files to replace in my repo. That took a while while I was figuring how to change everything again to fit the new requirements.
+
+![](https://fabricate.hackclub-assets.com/5ff353e8930fc36f4c55bc14785cf4a96e93404ea9d05673d85c45232ea9aab7/image-png/Screenshot%202026-12-19%20at%2012.36.47%E2%80%AFPM.png)
+
+![](https://fabricate.hackclub-assets.com/10235a5de4d3413536313feefb9affafa21d23a068852ac149cf8ef3d18b1d48/image-png/Screenshot%202026-12-19%20at%2012.45.16%E2%80%AFPM.png)
+
+I moved on to the case next where I had to add the usb cutout. Unfortunately, when I exported the step file from KiCad, none of the keys or the screen showed up in the .step file. I troubleshooted for a long time trying to see if there was an issue with the import, the export, the settings, or the cad. What was really frustrating was that all of the components showed up in the 3D viewer but not when I exported. I tried downloading FreeCad which I saw in one result but it did not want to export a .step because there were "null surfaces". I gave up on FreeCad, but then I figured out how to export the .wrl from KiCad so I put that into one of the online CAD converters and got a .step which was very exciting. I put that in onshape but it gave a lot of errors on how some of the parts contained faulty surfaces. I changed settings and exported from KiCad again but the PCB ended up being like 50 MB and it took a long time to import to onshape for every iteration. After a few times of this I gave up because it took over 5 minutes to load each time and every time i edited something on the PCB. I made a new export and deleted all of the tracks, vias, some of the silkscreen, and simplified the board in hopes of making it a smaller file. It did not really work but I finally got the time in onshape to move it down to something that I could tolerate by taking the wrl in KiCad, turning it into an stl, then turning it into a step. I put the PCB in the case and closed the lid to finally have all of the components.
+
+![](https://fabricate.hackclub-assets.com/83cfdb4cb428411ff278dafd1a17e54b69442221ddc3e91281040d9f633e175e/image-png/image.png)
+I then quickly made the cutout for the usb and checked clearance as best as I could on everything. The clearance was not a huge issue though because I could sand the case down if needed after it got printed.
+
+![](https://fabricate.hackclub-assets.com/6cb991f6e05c4bb3ec1ea9969e292c9c18f10e71a78545c4ae18e623e17deccd/image-png/image.png)
+Then the last thing on my list was to check the compatibility of the passive piezoelectric buzzer. From the datasheet it appeared that the maximum current draw was 1.5 mAh but then I saw that it was out of stock at DigiKey. I found a replacement buzzer with a max draw of 5 mAh and replaced it in the BOM
+
+![](https://fabricate.hackclub-assets.com/40a386f5362df0b81d09909db931007d35ac9c9b798c0b3d2f60bc7ed6397edd/image-png/Screenshot%202026-12-20%20at%2012.24.58%E2%80%AFPM.png)
+Everything was done now so I replaced everything and fixed up the repository and resubmitted.
+
+**Total time spent: 3h**
